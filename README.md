@@ -24,7 +24,7 @@ This dataset contains a subset of the fuel economy data that the EPA makes avail
 # **Visualization 1: MPG Example**
 ![Visualization 1](/mpg_example.png)
 
-## The image shows how many miles per gallon a vehicle gets on the highway in relation to its engine displacement. Here it has also been divided into different facets, categorized by class.
+## The image shows how many miles per gallon a vehicle gets on the highway in relation to its engine displacement. Here, it has also been divided into different facets, categorized by class.
 
 This visualization shows how to display information in a digestible, self-explanatory image. The aforementioned image was also used as practice for loading, posting, and captioning images to README via GitHub repositories.
 
