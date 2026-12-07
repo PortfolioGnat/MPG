@@ -21,6 +21,15 @@ This dataset contains a subset of the fuel economy data that the EPA makes avail
 10. fl = fuel type
 11. class = "type" of car
 
+
+
+
+
+
+
+
+
+
 # **Visualization 1: MPG Example**
 ![Visualization 1](/mpg_example.png)
 
@@ -60,6 +69,15 @@ Once I enter the desired values in the "Manipulate" pop-up using the gear icon, 
 > gf_point(hwy ~ displ, data = mpg) |>\
 >   gf_facet_wrap(~ class, ncol = 4) |>\
 >   gf_labs(title = "", caption = "")
+
+
+
+
+
+
+
+
+
 
 # **Visualization 2: MPG Legibility**
 ![Visualization 2](/mpg_legibility.png)
@@ -109,6 +127,15 @@ The selected colors have color contrast ratios ranging from 3:1 to 10:1!
 <img width="498" height="498" alt="loading car" src="https://github.com/user-attachments/assets/c24ff49e-2073-450b-9f2e-d3ff19f3a7a2" />
 
 </details>
+
+
+
+
+
+
+
+
+
 
 # Directory:
 
