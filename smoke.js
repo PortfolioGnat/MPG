@@ -1,7 +1,7 @@
  // ========================================
  // VINTAGE EXHAUST SMOKE
  // MPG Portfolio
- // Continuous, expanding smoke plume
+ // Continuous diagonal smoke plume
  // ========================================
 
 (() => {
@@ -50,8 +50,8 @@
         let spawnAccumulator = 0;
         let animationFrame = null;
 
-        const MAX_PARTICLES = 400;
-        const SPAWN_INTERVAL = 0.04;
+        const MAX_PARTICLES = 420;
+        const SPAWN_INTERVAL = 0.035;
 
         function resizeCanvas() {
             width = window.innerWidth;
@@ -95,7 +95,7 @@
             };
         }
 
-        // Create a new rolling smoke cloud.
+        // Generate clouds of different sizes and densities.
         function createParticle(origin) {
             const type = Math.random();
             const scale = origin.scale;
@@ -107,27 +107,27 @@
             if (type < 0.25) {
                 radius = 22 + Math.random() * 24;
                 opacity = 0.19 + Math.random() * 0.10;
-                lifetime = 6 + Math.random() * 2;
+                lifetime = 8 + Math.random() * 3;
             } else if (type < 0.75) {
                 radius = 38 + Math.random() * 38;
                 opacity = 0.14 + Math.random() * 0.10;
-                lifetime = 7 + Math.random() * 2;
+                lifetime = 9 + Math.random() * 3;
             } else {
                 radius = 60 + Math.random() * 50;
                 opacity = 0.10 + Math.random() * 0.09;
-                lifetime = 8 + Math.random() * 2;
+                lifetime = 10 + Math.random() * 3;
             }
 
             return {
-                x: origin.x + (Math.random() - 0.5) * 35 * scale,
+                x: origin.x + (Math.random() - 0.5) * 30 * scale,
                 y: origin.y + (Math.random() - 0.5) * 35 * scale,
 
                 radius: radius * scale,
                 growth: (45 + Math.random() * 75) * scale,
 
-                // Spread mostly upward and slightly left.
-                driftX: (-18 + Math.random() * 28) * scale,
-                driftY: (32 + Math.random() * 42) * scale,
+                // Diagonal movement: upward and toward the right.
+                driftX: (22 + Math.random() * 32) * scale,
+                driftY: (30 + Math.random() * 38) * scale,
 
                 wobbleX: Math.random() * Math.PI * 2,
                 wobbleY: Math.random() * Math.PI * 2,
@@ -140,44 +140,33 @@
             };
         }
 
-        // Draw a soft, expanding cloud with gradual fading.
+        // Draw a soft, expanding smoke cloud.
         function drawParticle(particle) {
             const progress = particle.life / particle.maxLife;
 
-            const fadeIn = Math.min(progress * 3, 1);
-            const fadeOut = Math.pow(1 - progress, 1.5);
+            const fadeIn = Math.min(progress * 2.5, 1);
+            const fadeOut = Math.pow(1 - progress, 0.8);
+
+            const alpha =
+                particle.opacity * fadeIn * fadeOut;
+
+            if (alpha <= 0.001) return;
 
             const radius =
                 particle.radius + particle.growth * progress;
 
-            const centerX = particle.x +
-                Math.sin(
-                    particle.wobbleX +
-                    particle.life * particle.wobbleSpeed
-                ) * radius * 0.16;
+            const wobbleX = Math.sin(
+                particle.wobbleX +
+                particle.life * particle.wobbleSpeed
+            ) * radius * 0.16;
 
-            const centerY = particle.y +
-                Math.cos(
-                    particle.wobbleY +
-                    particle.life * 0.85
-                ) * radius * 0.12;
+            const wobbleY = Math.cos(
+                particle.wobbleY +
+                particle.life * 0.85
+            ) * radius * 0.12;
 
-            // Fade clouds as they approach the canvas boundaries.
-            const edgeFade = Math.min(
-                1,
-                Math.max(0, (width - centerX) / (radius * 1.5)),
-                Math.max(0, (centerX + radius * 1.5) / width),
-                Math.max(0, (height - centerY) / (radius * 1.5)),
-                Math.max(0, (centerY + radius * 1.5) / height)
-            );
-
-            const alpha =
-                particle.opacity *
-                fadeIn *
-                fadeOut *
-                edgeFade;
-
-            if (alpha <= 0.001) return;
+            const centerX = particle.x + wobbleX;
+            const centerY = particle.y + wobbleY;
 
             const gradient = context.createRadialGradient(
                 centerX - radius * 0.15,
@@ -229,7 +218,7 @@
             context.fill();
         }
 
-        // Keep the exhaust source continuously active.
+        // Keep the exhaust source continuously visible.
         function drawExhaustCore(origin) {
             const radius = 42 * origin.scale;
 
@@ -271,15 +260,15 @@
             context.fill();
         }
 
-        // Static smoke for reduced-motion preferences.
+        // Static effect for reduced-motion preferences.
         function drawStaticSmoke() {
             const origin = getExhaustPosition();
 
             for (let i = 0; i < 18; i++) {
                 const radius = (25 + i * 9) * origin.scale;
 
-                const x = origin.x - i * 12 * origin.scale;
-                const y = origin.y - i * 17 * origin.scale;
+                const x = origin.x + i * 15 * origin.scale;
+                const y = origin.y - i * 13 * origin.scale;
 
                 const gradient = context.createRadialGradient(
                     x,
@@ -335,7 +324,7 @@
 
             drawExhaustCore(origin);
 
-            // Generate smoke continuously.
+            // Constantly generate replacement smoke.
             spawnAccumulator += delta;
 
             while (spawnAccumulator >= SPAWN_INTERVAL) {
@@ -348,7 +337,7 @@
                 particles.push(createParticle(origin));
             }
 
-            // Update and draw all existing clouds.
+            // Update and draw all smoke clouds.
             particles = particles.filter(particle => {
                 particle.life += delta;
 
@@ -360,6 +349,7 @@
                 return particle.life < particle.maxLife;
             });
 
+            // Always continue the animation.
             animationFrame =
                 window.requestAnimationFrame(animate);
         }
