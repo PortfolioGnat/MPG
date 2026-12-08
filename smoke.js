@@ -1,8 +1,8 @@
- // ========================================
- // VINTAGE EXHAUST SMOKE
- // MPG Portfolio
- // Responsive continuous smoke plume
- // ========================================
+// ========================================
+// VINTAGE EXHAUST SMOKE
+// MPG Portfolio
+// Responsive continuous smoke plume
+// ========================================
 
 (() => {
     "use strict";
@@ -36,7 +36,13 @@
     function initialize() {
         if (!document.body) return;
 
-        document.body.prepend(canvas);
+        // Place the canvas inside the page content stacking layer.
+        // This keeps smoke above the background but behind the content.
+        const pageContent = document.querySelector(".page-content");
+
+        if (!pageContent) return;
+
+        pageContent.prepend(canvas);
 
         const context = canvas.getContext("2d");
         if (!context) return;
@@ -87,7 +93,8 @@
 
             const mobile = width <= 768;
 
-            const horizontalPosition = mobile ? 0.68 : 0.5;
+            // CSS uses center on desktop and 100% on mobile.
+            const horizontalPosition = mobile ? 1.0 : 0.5;
             const verticalPosition = 0.68;
 
             const offsetX =
