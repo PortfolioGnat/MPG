@@ -9,6 +9,7 @@
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 30px;
+    background-color: #172B2B;
 }
 
 body {
@@ -17,6 +18,23 @@ body {
     font-family: Arial, Helvetica, sans-serif;
     color: #F1EBDD;
     line-height: 1.7;
+
+    background: transparent;
+    background-color: transparent;
+
+    position: relative;
+    isolation: isolate;
+}
+
+/* ========================================
+   FIXED VINTAGE BACKGROUND
+   Remains stationary while scrolling
+======================================== */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
 
     background:
         linear-gradient(
@@ -28,8 +46,9 @@ body {
     background-size: cover;
     background-position: center 68%;
     background-repeat: no-repeat;
-    background-attachment: fixed;
-    background-color: #172B2B;
+
+    pointer-events: none;
+    z-index: -1;
 }
 
 /* ========================================
@@ -311,7 +330,6 @@ section h2 {
 
 /* ========================================
    VINTAGE CAR TITLE DECORATIONS
-   Includes car silhouettes and smoke
 ======================================== */
 
 header h1::after,
@@ -433,11 +451,9 @@ footer {
 
 @media (max-width: 768px) {
 
-    body {
-        background-attachment: fixed;
-
-        /* Shift the photograph left on mobile. */
-        background-position: 68% 68%;
+    body::before {
+        /* Shift the car toward the left on mobile. */
+        background-position: 100% 68%;
     }
 
     nav.sidebar {
