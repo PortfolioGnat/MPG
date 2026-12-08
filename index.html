@@ -258,6 +258,11 @@ ggplot(data = mpg, aes(x = hwy, y = class)) +
                         <summary>Answer: What is the contrast ratio?</summary>
                         <p>The selected colors have color contrast ratios ranging from 3:1 to 10:1!</p>
                         <p>The bigger the contrast ratio, the better! Just make sure the colors stay cohesive and easy to interpret. There are quite a few things to consider when picking colors for a visualization.</p>
+                        <img
+                            src="https://github.com/user-attachments/assets/c24ff49e-2073-450b-9f2e-d3ff19f3a7a2"
+                            alt="Animated loading car GIF from the original MPG README"
+                            style="display: block; width: min(100%, 498px); height: auto; margin: 18px auto 4px; border-radius: 10px;"
+                        >
                     </details>
                 </div>
             </section>
@@ -276,5 +281,60 @@ ggplot(data = mpg, aes(x = hwy, y = class)) +
             <p>Exploring vehicle fuel economy through data visualization.</p>
         </footer>
     </div>
+
+    <script>
+        // Highlight the sidebar link for the section currently being viewed.
+        document.addEventListener("DOMContentLoaded", () => {
+            const sidebarLinks = Array.from(
+                document.querySelectorAll('.sidebar a[href^="#"]')
+            );
+
+            const trackedLinks = sidebarLinks
+                .map(link => {
+                    const targetId = decodeURIComponent(link.getAttribute("href").slice(1));
+                    const target = document.getElementById(targetId);
+                    return target ? { link, target } : null;
+                })
+                .filter(Boolean);
+
+            if (!trackedLinks.length) return;
+
+            function updateActiveLink() {
+                const marker = window.innerHeight * 0.35;
+                let current = trackedLinks[0];
+
+                for (const item of trackedLinks) {
+                    if (item.target.getBoundingClientRect().top <= marker) {
+                        current = item;
+                    } else {
+                        break;
+                    }
+                }
+
+                sidebarLinks.forEach(link => link.classList.remove("active"));
+                current.link.classList.add("active");
+            }
+
+            let ticking = false;
+            function requestActiveUpdate() {
+                if (ticking) return;
+                ticking = true;
+                window.requestAnimationFrame(() => {
+                    updateActiveLink();
+                    ticking = false;
+                });
+            }
+
+            window.addEventListener("scroll", requestActiveUpdate, { passive: true });
+            window.addEventListener("resize", requestActiveUpdate);
+            sidebarLinks.forEach(link => {
+                link.addEventListener("click", () => {
+                    window.setTimeout(updateActiveLink, 350);
+                });
+            });
+
+            updateActiveLink();
+        });
+    </script>
 </body>
 </html>
