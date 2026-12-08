@@ -1,8 +1,8 @@
-// ========================================
-// VINTAGE EXHAUST SMOKE
-// MPG Portfolio
-// Responsive continuous smoke plume
-// ========================================
+ // ========================================
+ // VINTAGE EXHAUST SMOKE
+ // MPG Portfolio
+ // Continuous, independent animation
+ // ========================================
 
 (() => {
     "use strict";
@@ -10,13 +10,9 @@
     const imageWidth = 1301;
     const imageHeight = 2048;
 
-    // Preserve the approved exhaust placement.
+    // Exhaust location on the original background image.
     const exhaustX = 0.875;
     const exhaustY = 0.765;
-
-    const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    );
 
     const canvas = document.createElement("canvas");
     canvas.id = "mpg-exhaust-smoke";
@@ -31,18 +27,12 @@
         zIndex: "0"
     });
 
-    document.addEventListener("DOMContentLoaded", initialize);
-
     function initialize() {
         if (!document.body) return;
 
-        // Place the canvas inside the page content stacking layer.
-        // This keeps smoke above the background but behind the content.
-        const pageContent = document.querySelector(".page-content");
-
-        if (!pageContent) return;
-
-        pageContent.prepend(canvas);
+        // Keep the canvas attached to the viewport,
+        // independently of the scrolling page content.
+        document.body.prepend(canvas);
 
         const context = canvas.getContext("2d");
         if (!context) return;
@@ -54,11 +44,11 @@
         let particles = [];
         let previousTime = 0;
         let spawnAccumulator = 0;
-        let animationFrame = null;
 
         const MAX_PARTICLES = 420;
         const SPAWN_INTERVAL = 0.035;
 
+        // Resize without restarting the animation.
         function resizeCanvas() {
             width = window.innerWidth;
             height = window.innerHeight;
@@ -81,7 +71,7 @@
             );
         }
 
-        // Match the CSS background position on desktop and mobile.
+        // Match the CSS background positioning.
         function getExhaustPosition() {
             const scale = Math.max(
                 width / imageWidth,
@@ -93,7 +83,6 @@
 
             const mobile = width <= 768;
 
-            // CSS uses center on desktop and 100% on mobile.
             const horizontalPosition = mobile ? 1.0 : 0.5;
             const verticalPosition = 0.68;
 
@@ -110,7 +99,7 @@
             };
         }
 
-        // Generate clouds of different sizes and densities.
+        // Generate smoke particles.
         function createParticle(origin) {
             const type = Math.random();
             const scale = origin.scale;
@@ -140,7 +129,6 @@
                 radius: radius * scale,
                 growth: (45 + Math.random() * 75) * scale,
 
-                // Diagonal movement toward the upper right.
                 driftX: (22 + Math.random() * 32) * scale,
                 driftY: (30 + Math.random() * 38) * scale,
 
@@ -233,7 +221,7 @@
             context.fill();
         }
 
-        // Keep the exhaust source continuously visible.
+        // Draw the exhaust source.
         function drawExhaustCore(origin) {
             const radius = 42 * origin.scale;
 
@@ -275,61 +263,11 @@
             context.fill();
         }
 
-        // Static effect for reduced-motion preferences.
-        function drawStaticSmoke() {
-            const origin = getExhaustPosition();
-
-            for (let i = 0; i < 18; i++) {
-                const radius = (25 + i * 9) * origin.scale;
-
-                const x = origin.x + i * 15 * origin.scale;
-                const y = origin.y - i * 13 * origin.scale;
-
-                const gradient = context.createRadialGradient(
-                    x,
-                    y,
-                    0,
-                    x,
-                    y,
-                    radius
-                );
-
-                gradient.addColorStop(
-                    0,
-                    "rgba(241, 241, 235, 0.13)"
-                );
-
-                gradient.addColorStop(
-                    0.65,
-                    "rgba(190, 192, 188, 0.07)"
-                );
-
-                gradient.addColorStop(
-                    1,
-                    "rgba(170, 172, 168, 0)"
-                );
-
-                context.fillStyle = gradient;
-                context.beginPath();
-
-                context.arc(
-                    x,
-                    y,
-                    radius,
-                    0,
-                    Math.PI * 2
-                );
-
-                context.fill();
-            }
-        }
-
         // Continuous animation loop.
         function animate(time) {
-            const delta = Math.min(
-                (time - previousTime) / 1000 || 0,
-                0.05
-            );
+            const delta = previousTime === 0
+                ? 0
+                : Math.min((time - previousTime) / 1000, 0.05);
 
             previousTime = time;
 
@@ -352,7 +290,7 @@
                 particles.push(createParticle(origin));
             }
 
-            // Update and draw all smoke clouds.
+            // Update and draw every particle.
             particles = particles.filter(particle => {
                 particle.life += delta;
 
@@ -364,42 +302,32 @@
                 return particle.life < particle.maxLife;
             });
 
-            animationFrame =
-                window.requestAnimationFrame(animate);
+            // Always request the next animation frame.
+            window.requestAnimationFrame(animate);
         }
 
-        function restart() {
-            if (animationFrame !== null) {
-                window.cancelAnimationFrame(animationFrame);
-                animationFrame = null;
-            }
+        // Initial setup.
+        resizeCanvas();
 
-            resizeCanvas();
-
-            particles = [];
-            previousTime = 0;
-            spawnAccumulator = 0;
-
-            if (reduceMotion.matches) {
-                context.clearRect(0, 0, width, height);
-                drawStaticSmoke();
-                return;
-            }
-
-            animationFrame =
-                window.requestAnimationFrame(animate);
-        }
-
+        // Resizing does not cancel or restart the animation.
         window.addEventListener(
             "resize",
-            restart,
+            resizeCanvas,
             { passive: true }
         );
 
-        if (typeof reduceMotion.addEventListener === "function") {
-            reduceMotion.addEventListener("change", restart);
-        }
-
-        restart();
+        // Start the animation exactly once.
+        window.requestAnimationFrame(animate);
     }
+
+    if (document.readyState === "loading") {
+        document.addEventListener(
+            "DOMContentLoaded",
+            initialize,
+            { once: true }
+        );
+    } else {
+        initialize();
+    }
+
 })();
