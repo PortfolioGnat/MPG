@@ -15,13 +15,13 @@ body {
     margin: 0;
     padding: 0;
     font-family: Arial, Helvetica, sans-serif;
-    color: #E6EDF3;
+    color: #F1EBDD;
     line-height: 1.7;
 
     background:
         linear-gradient(
-            rgba(5, 10, 22, 0.25),
-            rgba(5, 10, 22, 0.35)
+            rgba(23, 43, 43, 0.38),
+            rgba(23, 43, 43, 0.52)
         ),
         url("mpg-background.jpg");
 
@@ -29,7 +29,7 @@ body {
     background-position: center center;
     background-repeat: no-repeat;
     background-attachment: fixed;
-    background-color: #050A16;
+    background-color: #172B2B;
 }
 
 /* ========================================
@@ -64,12 +64,12 @@ nav.sidebar {
     flex-direction: column;
     align-items: stretch;
 
-    background: rgba(5, 12, 25, 0.55);
+    background: rgba(23, 43, 43, 0.82);
 
     backdrop-filter: blur(20px) saturate(140%);
     -webkit-backdrop-filter: blur(20px) saturate(140%);
 
-    border-right: 1px solid rgba(86, 180, 233, 0.35);
+    border-right: 1px solid rgba(166, 165, 138, 0.38);
 
     box-shadow: 5px 0 25px rgba(0, 0, 0, 0.2);
 
@@ -77,13 +77,13 @@ nav.sidebar {
 }
 
 nav.sidebar h2 {
-    color: #56B4E9;
+    color: #D8D0B8;
     margin-top: 0;
     margin-bottom: 25px;
 }
 
 nav.sidebar h3 {
-    color: #FFF8E9;
+    color: #D8D0B8;
 }
 
 nav.sidebar a {
@@ -94,7 +94,7 @@ nav.sidebar a {
     padding: 10px 12px;
     margin: 4px 0;
 
-    color: #E6EDF3;
+    color: #F1EBDD;
     text-decoration: none;
 
     border-radius: 8px;
@@ -109,8 +109,8 @@ nav.sidebar a {
 }
 
 nav.sidebar a:hover {
-    color: #56B4E9;
-    background: rgba(86, 180, 233, 0.16);
+    color: #D8D0B8;
+    background: rgba(166, 165, 138, 0.16);
     transform: translateX(5px);
 }
 
@@ -119,21 +119,21 @@ nav.sidebar a:hover {
 ======================================== */
 
 nav.sidebar a.active {
-    color: #56B4E9;
+    color: #D8D0B8;
 
     background: linear-gradient(
         90deg,
-        rgba(86, 180, 233, 0.20),
-        rgba(158, 119, 220, 0.10)
+        rgba(166, 165, 138, 0.20),
+        rgba(139, 69, 64, 0.12)
     );
 
-    border-left-color: #A78BFA;
+    border-left-color: #A6A58A;
 
     box-shadow:
-        inset 4px 0 12px rgba(86, 180, 233, 0.08),
-        0 0 12px rgba(86, 180, 233, 0.12);
+        inset 4px 0 12px rgba(216, 208, 184, 0.08),
+        0 0 12px rgba(216, 208, 184, 0.12);
 
-    text-shadow: 0 0 8px rgba(86, 180, 233, 0.35);
+    text-shadow: 0 0 8px rgba(166, 165, 138, 0.38);
 }
 
 nav.sidebar a.active:hover {
@@ -174,12 +174,12 @@ header {
     text-align: center;
     padding: 65px 20px;
 
-    background: rgba(5, 15, 28, 0.48);
+    background: rgba(37, 40, 39, 0.72);
 
     backdrop-filter: blur(18px) saturate(140%);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
 
-    border-bottom: 1px solid rgba(86, 180, 233, 0.3);
+    border-bottom: 1px solid rgba(166, 165, 138, 0.32);
 
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
@@ -190,9 +190,9 @@ header h1 {
 
     background: linear-gradient(
         90deg,
-        #56B4E9,
-        #A78BFA,
-        #CC79A7,
+        #D8D0B8,
+        #A6A58A,
+        #8B4540,
         #56B4E9
     );
 
@@ -206,11 +206,11 @@ header h1 {
 
     animation: gradientFlow 8s ease infinite;
 
-    filter: drop-shadow(0 0 10px rgba(86, 180, 233, 0.25));
+    filter: drop-shadow(0 0 10px rgba(216, 208, 184, 0.22));
 }
 
 header p {
-    color: #DCE6F0;
+    color: #F1EBDD;
     font-size: 1rem;
 }
 
@@ -250,12 +250,12 @@ main {
 ======================================== */
 
 section {
-    background: rgba(10, 25, 42, 0.48);
+    background: rgba(37, 40, 39, 0.72);
 
     backdrop-filter: blur(18px) saturate(145%);
     -webkit-backdrop-filter: blur(18px) saturate(145%);
 
-    border: 1px solid rgba(86, 180, 233, 0.32);
+    border: 1px solid rgba(166, 165, 138, 0.38);
     border-radius: 16px;
 
     padding: 28px;
@@ -281,15 +281,15 @@ section:hover {
 
     background: rgba(15, 30, 55, 0.62);
 
-    border-color: rgba(255, 217, 138, 0.95);
+    border-color: rgba(216, 208, 184, 0.95);
 
     box-shadow:
         0 8px 30px rgba(0, 0, 0, 0.30),
-        0 0 12px rgba(255, 217, 138, 0.45),
-        0 0 28px rgba(255, 205, 120, 0.35),
-        0 0 48px rgba(255, 190, 90, 0.20),
-        0 0 65px rgba(255, 248, 231, 0.10),
-        inset 0 0 15px rgba(255, 217, 138, 0.08);
+        0 0 12px rgba(216, 208, 184, 0.42),
+        0 0 28px rgba(216, 208, 184, 0.30),
+        0 0 48px rgba(216, 208, 184, 0.18),
+        0 0 65px rgba(241, 235, 221, 0.12),
+        inset 0 0 15px rgba(216, 208, 184, 0.08);
 }
 
 /* ========================================
@@ -302,9 +302,9 @@ section h2,
 section h3 {
     background: linear-gradient(
         100deg,
-        #D6A94F 0%,
-        #F0D99D 48%,
-        #FFFDF5 100%
+        #A6A58A 0%,
+        #D8D0B8 48%,
+        #F1EBDD 100%
     );
 
     background-size: 300% 300%;
@@ -317,7 +317,7 @@ section h3 {
 
     animation: gradientFlow 10s ease infinite;
 
-    filter: drop-shadow(0 0 5px rgba(226, 190, 112, 0.15));
+    filter: drop-shadow(0 0 5px rgba(216, 208, 184, 0.18));
 }
 
 section h2 {
@@ -335,9 +335,9 @@ section h2::after {
 
     background: linear-gradient(
         135deg,
-        #E8C36F,
-        #FFF8E9,
-        #F0D99D
+        #D8D0B8,
+        #F1EBDD,
+        #D8D0B8
     );
 
     background-clip: text;
@@ -375,7 +375,7 @@ section:nth-of-type(odd) h2::after {
         transform: scale(0.85) rotate(0deg);
 
         filter:
-            drop-shadow(0 0 2px rgba(232, 195, 111, 0.3));
+            drop-shadow(0 0 2px rgba(216, 208, 184, 0.30));
     }
 
     50% {
@@ -383,8 +383,8 @@ section:nth-of-type(odd) h2::after {
         transform: scale(1.2) rotate(15deg);
 
         filter:
-            drop-shadow(0 0 5px rgba(232, 195, 111, 0.8))
-            drop-shadow(0 0 10px rgba(255, 248, 233, 0.5));
+            drop-shadow(0 0 5px rgba(216, 208, 184, 0.75))
+            drop-shadow(0 0 10px rgba(241, 235, 221, 0.45));
     }
 }
 
@@ -425,13 +425,13 @@ html.reveal-ready main section.is-visible:hover {
 ======================================== */
 
 a {
-    color: #CC79A7;
+    color: #8B4540;
     text-decoration: none;
     transition: color 0.3s ease;
 }
 
 a:hover {
-    color: #56B4E9;
+    color: #D8D0B8;
     text-decoration: underline;
 }
 
@@ -459,14 +459,14 @@ footer {
     text-align: center;
     padding: 25px;
 
-    background: rgba(5, 15, 28, 0.48);
+    background: rgba(37, 40, 39, 0.72);
 
     backdrop-filter: blur(18px) saturate(140%);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
 
-    border-top: 1px solid rgba(86, 180, 233, 0.3);
+    border-top: 1px solid rgba(166, 165, 138, 0.32);
 
-    color: #B8C7D9;
+    color: #D8D0B8;
 }
 
 /* ========================================
@@ -485,7 +485,7 @@ footer {
         height: auto;
 
         border-right: none;
-        border-bottom: 1px solid rgba(86, 180, 233, 0.4);
+        border-bottom: 1px solid rgba(166, 165, 138, 0.38);
     }
 
     .page-content {
@@ -555,11 +555,11 @@ footer {
 ======================================== */
 
 .visualization-card h2[id^="references-"] + ul a {
-    color: #FFF8E9;
+    color: #D8D0B8;
 
     text-shadow:
-        0 0 4px rgba(255, 248, 233, 0.35),
-        0 0 9px rgba(255, 248, 233, 0.20);
+        0 0 4px rgba(216, 208, 184, 0.35),
+        0 0 9px rgba(216, 208, 184, 0.20);
 
     transition:
         color 0.3s ease,
@@ -570,6 +570,6 @@ footer {
     color: #FFFFFF;
 
     text-shadow:
-        0 0 6px rgba(255, 255, 255, 0.65),
-        0 0 14px rgba(255, 248, 233, 0.40);
+        0 0 6px rgba(241, 235, 221, 0.70),
+        0 0 14px rgba(216, 208, 184, 0.42);
 }
