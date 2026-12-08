@@ -556,3 +556,33 @@ footer {
         0 0 6px rgba(241, 235, 221, 0.70),
         0 0 14px rgba(216, 208, 184, 0.42);
 }
+
+/* ========================================
+   SCROLL REVEAL ANIMATION
+   MPG page content sections
+======================================== */
+
+html.reveal-ready main > section {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity 650ms ease,
+        transform 650ms ease;
+    will-change: opacity, transform;
+}
+
+html.reveal-ready main > section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Keep the page fully visible when reduced motion is preferred. */
+@media (prefers-reduced-motion: reduce) {
+    html.reveal-ready main > section,
+    html.reveal-ready main > section.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+        will-change: auto;
+    }
+}
