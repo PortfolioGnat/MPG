@@ -1,0 +1,575 @@
+/* ========================================
+   GLOBAL STYLING
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 30px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #E6EDF3;
+    line-height: 1.7;
+
+    background:
+        linear-gradient(
+            rgba(5, 10, 22, 0.25),
+            rgba(5, 10, 22, 0.35)
+        ),
+        url("mpg-background.jpg");
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: #050A16;
+}
+
+/* ========================================
+   PARTICLE CANVAS
+======================================== */
+
+#particle-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ========================================
+   SIDEBAR NAVIGATION
+======================================== */
+
+nav.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 250px;
+    height: 100vh;
+
+    padding: 30px 20px;
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    background: rgba(5, 12, 25, 0.55);
+
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+
+    border-right: 1px solid rgba(86, 180, 233, 0.35);
+
+    box-shadow: 5px 0 25px rgba(0, 0, 0, 0.2);
+
+    z-index: 1000;
+}
+
+nav.sidebar h2 {
+    color: #56B4E9;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+nav.sidebar h3 {
+    color: #FFF8E9;
+}
+
+nav.sidebar a {
+    position: relative;
+    display: block;
+    width: 100%;
+
+    padding: 10px 12px;
+    margin: 4px 0;
+
+    color: #E6EDF3;
+    text-decoration: none;
+
+    border-radius: 8px;
+    border-left: 3px solid transparent;
+
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+nav.sidebar a:hover {
+    color: #56B4E9;
+    background: rgba(86, 180, 233, 0.16);
+    transform: translateX(5px);
+}
+
+/* ========================================
+   ACTIVE SIDEBAR NAVIGATION
+======================================== */
+
+nav.sidebar a.active {
+    color: #56B4E9;
+
+    background: linear-gradient(
+        90deg,
+        rgba(86, 180, 233, 0.20),
+        rgba(158, 119, 220, 0.10)
+    );
+
+    border-left-color: #A78BFA;
+
+    box-shadow:
+        inset 4px 0 12px rgba(86, 180, 233, 0.08),
+        0 0 12px rgba(86, 180, 233, 0.12);
+
+    text-shadow: 0 0 8px rgba(86, 180, 233, 0.35);
+}
+
+nav.sidebar a.active:hover {
+    transform: translateX(3px);
+    background: rgba(86, 180, 233, 0.22);
+}
+
+/* ========================================
+   SIDEBAR TITLE COLORS
+======================================== */
+
+.sidebar .side-group-title,
+.sidebar .visual-nav-title {
+    color: #FFF8E9 !important;
+}
+
+.sidebar a.visual-nav-title:hover {
+    color: #FFF8E9 !important;
+}
+
+/* ========================================
+   WEBSITE CONTENT
+======================================== */
+
+.page-content {
+    position: relative;
+    z-index: 1;
+
+    margin-left: 250px;
+    min-height: 100vh;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+header {
+    text-align: center;
+    padding: 65px 20px;
+
+    background: rgba(5, 15, 28, 0.48);
+
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+
+    border-bottom: 1px solid rgba(86, 180, 233, 0.3);
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+header h1 {
+    font-size: 2.4rem;
+    margin-bottom: 10px;
+
+    background: linear-gradient(
+        90deg,
+        #56B4E9,
+        #A78BFA,
+        #CC79A7,
+        #56B4E9
+    );
+
+    background-size: 300% 300%;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    animation: gradientFlow 8s ease infinite;
+
+    filter: drop-shadow(0 0 10px rgba(86, 180, 233, 0.25));
+}
+
+header p {
+    color: #DCE6F0;
+    font-size: 1rem;
+}
+
+/* ========================================
+   ANIMATED GRADIENT
+======================================== */
+
+@keyframes gradientFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ========================================
+   MAIN CONTENT
+======================================== */
+
+main {
+    position: relative;
+    z-index: 1;
+
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* ========================================
+   FROSTED GLASS INFORMATION CARDS
+======================================== */
+
+section {
+    background: rgba(10, 25, 42, 0.48);
+
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+
+    border: 1px solid rgba(86, 180, 233, 0.32);
+    border-radius: 16px;
+
+    padding: 28px;
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* ========================================
+   GLOWING CARD HOVER ANIMATION
+======================================== */
+
+section:hover {
+    transform: translateY(-5px);
+
+    background: rgba(15, 30, 55, 0.62);
+
+    border-color: rgba(255, 217, 138, 0.95);
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.30),
+        0 0 12px rgba(255, 217, 138, 0.45),
+        0 0 28px rgba(255, 205, 120, 0.35),
+        0 0 48px rgba(255, 190, 90, 0.20),
+        0 0 65px rgba(255, 248, 231, 0.10),
+        inset 0 0 15px rgba(255, 217, 138, 0.08);
+}
+
+/* ========================================
+   SECTION HEADING COLORS
+   Pink replaced with soft white.
+   Gold accents are preserved.
+======================================== */
+
+section h2,
+section h3 {
+    background: linear-gradient(
+        100deg,
+        #D6A94F 0%,
+        #F0D99D 48%,
+        #FFFDF5 100%
+    );
+
+    background-size: 300% 300%;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    animation: gradientFlow 10s ease infinite;
+
+    filter: drop-shadow(0 0 5px rgba(226, 190, 112, 0.15));
+}
+
+section h2 {
+    margin-top: 0;
+}
+
+/* ========================================
+   TWINKLING STAR DECORATIONS
+======================================== */
+
+header h1::after,
+section h2::after {
+    display: inline-block;
+    margin-left: 6px;
+
+    background: linear-gradient(
+        135deg,
+        #E8C36F,
+        #FFF8E9,
+        #F0D99D
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    animation: starTwinkle 3s ease-in-out infinite;
+}
+
+header h1::after {
+    content: " ✦";
+}
+
+section h2::after {
+    content: " ✧";
+}
+
+section:nth-of-type(even) h2::after {
+    animation-delay: 0.8s;
+}
+
+section:nth-of-type(odd) h2::after {
+    animation-delay: 1.5s;
+}
+
+/* ========================================
+   STAR TWINKLE ANIMATION
+======================================== */
+
+@keyframes starTwinkle {
+    0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.85) rotate(0deg);
+
+        filter:
+            drop-shadow(0 0 2px rgba(232, 195, 111, 0.3));
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(15deg);
+
+        filter:
+            drop-shadow(0 0 5px rgba(232, 195, 111, 0.8))
+            drop-shadow(0 0 10px rgba(255, 248, 233, 0.5));
+    }
+}
+
+/* ========================================
+   SCROLL-REVEAL ANIMATION
+======================================== */
+
+html.reveal-ready main section {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(30px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease,
+        visibility 0s linear 0.8s;
+}
+
+html.reveal-ready main section.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease,
+        visibility 0s;
+}
+
+html.reveal-ready main section.is-visible:hover {
+    transform: translateY(-5px);
+}
+
+/* ========================================
+   LINKS
+======================================== */
+
+a {
+    color: #CC79A7;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #56B4E9;
+    text-decoration: underline;
+}
+
+/* ========================================
+   LISTS
+======================================== */
+
+section ul,
+section ol {
+    padding-left: 25px;
+}
+
+section li {
+    margin-bottom: 8px;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+footer {
+    position: relative;
+    z-index: 1;
+
+    text-align: center;
+    padding: 25px;
+
+    background: rgba(5, 15, 28, 0.48);
+
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+
+    border-top: 1px solid rgba(86, 180, 233, 0.3);
+
+    color: #B8C7D9;
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 768px) {
+
+    body {
+        background-attachment: scroll;
+    }
+
+    nav.sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+
+        border-right: none;
+        border-bottom: 1px solid rgba(86, 180, 233, 0.4);
+    }
+
+    .page-content {
+        margin-left: 0;
+    }
+
+    header {
+        padding: 40px 15px;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    main {
+        margin: 20px auto;
+        padding: 15px;
+    }
+
+    section {
+        padding: 20px;
+
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+    }
+
+    section:hover,
+    html.reveal-ready main section.is-visible:hover {
+        transform: none;
+    }
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+    html.reveal-ready main section {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+    }
+
+    header h1::after,
+    section h2::after {
+        animation: none;
+        opacity: 1;
+    }
+}
+
+/* ========================================
+   SOFT WHITE GLOW FOR MAP REFERENCES
+======================================== */
+
+.visualization-card h2[id^="references-"] + ul a {
+    color: #FFF8E9;
+
+    text-shadow:
+        0 0 4px rgba(255, 248, 233, 0.35),
+        0 0 9px rgba(255, 248, 233, 0.20);
+
+    transition:
+        color 0.3s ease,
+        text-shadow 0.3s ease;
+}
+
+.visualization-card h2[id^="references-"] + ul a:hover {
+    color: #FFFFFF;
+
+    text-shadow:
+        0 0 6px rgba(255, 255, 255, 0.65),
+        0 0 14px rgba(255, 248, 233, 0.40);
+}
