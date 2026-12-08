@@ -1,0 +1,176 @@
+/* ========================================
+   MOBILE NAVIGATION BUTTON
+   MPG Vintage Automotive Theme
+======================================== */
+
+.mobile-menu-toggle {
+    display: none;
+
+    position: fixed;
+    top: 15px;
+    left: 15px;
+
+    width: 46px;
+    height: 46px;
+
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(23, 43, 43, 0.94);
+    color: #D8D0B8;
+
+    border: 1px solid rgba(166, 165, 138, 0.65);
+    border-radius: 12px;
+
+    font-size: 25px;
+    cursor: pointer;
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    box-shadow: 0 0 15px rgba(216, 208, 184, 0.15);
+
+    z-index: 1200;
+
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        color 0.3s ease;
+}
+
+.mobile-menu-toggle:hover {
+    background: rgba(37, 40, 39, 0.98);
+    color: #F1EBDD;
+
+    box-shadow: 0 0 18px rgba(216, 208, 184, 0.32);
+}
+
+/* ========================================
+   MOBILE BACKDROP
+======================================== */
+
+.mobile-nav-backdrop {
+    display: none;
+}
+
+/* ========================================
+   MOBILE NAVIGATION DRAWER
+======================================== */
+
+@media (max-width: 768px) {
+
+    .mobile-menu-toggle {
+        display: flex;
+    }
+
+    nav.sidebar {
+        position: fixed !important;
+
+        top: 0 !important;
+        left: 0 !important;
+
+        width: min(280px, 82vw) !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+
+        padding: 85px 20px 30px !important;
+
+        overflow-y: auto;
+
+        display: flex !important;
+        flex-direction: column;
+
+        background: rgba(23, 43, 43, 0.97) !important;
+
+        backdrop-filter: blur(25px) saturate(150%) !important;
+        -webkit-backdrop-filter: blur(25px) saturate(150%) !important;
+
+        border-right: 1px solid rgba(166, 165, 138, 0.55);
+        border-bottom: none !important;
+
+        box-shadow: 8px 0 35px rgba(0, 0, 0, 0.4);
+
+        transform: translateX(-105%);
+        transition:
+            transform 0.35s ease,
+            visibility 0.35s ease;
+
+        visibility: hidden;
+
+        z-index: 1150;
+    }
+
+    nav.sidebar.mobile-open {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    /* Background overlay */
+
+    .mobile-nav-backdrop {
+        display: block;
+
+        position: fixed;
+        inset: 0;
+
+        background: rgba(0, 0, 0, 0.62);
+
+        opacity: 0;
+        visibility: hidden;
+
+        transition:
+            opacity 0.3s ease,
+            visibility 0.3s ease;
+
+        z-index: 1100;
+    }
+
+    .mobile-nav-backdrop.visible {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Keep page content full width */
+
+    .page-content {
+        margin-left: 0 !important;
+    }
+
+    /* Give header room below the menu button */
+
+    header {
+        padding: 75px 18px 35px !important;
+    }
+
+    header h1 {
+        font-size: 1.8rem !important;
+    }
+
+    main {
+        padding: 15px !important;
+        margin: 20px auto !important;
+    }
+
+    section {
+        padding: 20px !important;
+    }
+
+    /* Prevent background scrolling while menu is open */
+
+    body.mobile-menu-active {
+        overflow: hidden;
+    }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mobile-menu-toggle,
+    nav.sidebar,
+    .mobile-nav-backdrop {
+        transition: none !important;
+    }
+}
