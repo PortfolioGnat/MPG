@@ -26,24 +26,10 @@ body {
         url("mpg-background.jpg");
 
     background-size: cover;
-    /* Keep the lower part of the portrait photo in view so the classic car stays visible. */
     background-position: center 68%;
     background-repeat: no-repeat;
     background-attachment: fixed;
     background-color: #172B2B;
-}
-
-/* ========================================
-   PARTICLE CANVAS
-======================================== */
-
-#particle-canvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
 }
 
 /* ========================================
@@ -139,7 +125,7 @@ nav.sidebar a.active {
 
 nav.sidebar a.active:hover {
     transform: translateX(3px);
-    background: rgba(86, 180, 233, 0.22);
+    background: rgba(166, 165, 138, 0.22);
 }
 
 /* ========================================
@@ -280,7 +266,7 @@ section {
 section:hover {
     transform: translateY(-5px);
 
-    background: rgba(15, 30, 55, 0.62);
+    background: rgba(15, 30, 30, 0.82);
 
     border-color: rgba(216, 208, 184, 0.95);
 
@@ -295,8 +281,6 @@ section:hover {
 
 /* ========================================
    SECTION HEADING COLORS
-   Pink replaced with soft white.
-   Gold accents are preserved.
 ======================================== */
 
 section h2,
@@ -327,6 +311,7 @@ section h2 {
 
 /* ========================================
    VINTAGE CAR TITLE DECORATIONS
+   Includes car silhouettes and smoke
 ======================================== */
 
 header h1::after,
@@ -337,10 +322,13 @@ section h2::after {
     height: 23px;
     margin-left: 10px;
     vertical-align: middle;
+
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 60'%3E%3Cg fill='none' stroke='%23F1EBDD' stroke-linecap='round' stroke-width='3' opacity='.82'%3E%3Cpath d='M13 29c-5-4-4-9 1-12 4-3 3-7 0-10'/%3E%3Cpath d='M23 26c-4-4-3-8 1-11 3-3 2-6 0-8' opacity='.65'/%3E%3Cpath d='M5 37c-4-3-3-6 1-8' opacity='.5'/%3E%3C/g%3E%3Cpath fill='%23D8D0B8' d='M31 37h7l7-17c2-5 6-8 12-8h43c7 0 12 3 16 9l8 12 8 3c4 1 6 4 6 8v7h-9a14 14 0 0 0-27 0H61a14 14 0 0 0-27 0h-8v-8c0-4 2-6 5-6zm20-17-6 15h67l-9-13c-2-2-5-3-9-3H61c-5 0-8 0-10 1z'/%3E%3Cpath fill='%23172B2B' d='M60 17h33c5 0 8 1 11 4l8 11H48l5-12c1-2 3-3 7-3z'/%3E%3Ccircle cx='47' cy='50' r='9' fill='%23D8D0B8'/%3E%3Ccircle cx='47' cy='50' r='4' fill='%23172B2B'/%3E%3Ccircle cx='115' cy='50' r='9' fill='%23D8D0B8'/%3E%3Ccircle cx='115' cy='50' r='4' fill='%23172B2B'/%3E%3C/svg%3E");
+
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
+
     filter: drop-shadow(0 0 4px rgba(216, 208, 184, 0.28));
 }
 
@@ -356,21 +344,8 @@ section h2::after {
     margin-left: 9px;
 }
 
-/* Slightly smaller car silhouettes on narrow screens. */
-@media (max-width: 768px) {
-    header h1::after {
-        width: 52px;
-        height: 21px;
-    }
-
-    section h2::after {
-        width: 43px;
-        height: 18px;
-    }
-}
-
 /* ========================================
-   SCROLL-REVEAL ANIMATION
+   SCROLL REVEAL ANIMATION
 ======================================== */
 
 html.reveal-ready main section {
@@ -383,6 +358,8 @@ html.reveal-ready main section {
         opacity 0.8s ease,
         transform 0.8s ease,
         visibility 0s linear 0.8s;
+
+    will-change: opacity, transform;
 }
 
 html.reveal-ready main section.is-visible {
@@ -457,7 +434,6 @@ footer {
 @media (max-width: 768px) {
 
     body {
-        /* Keep the background anchored while the page content scrolls. */
         background-attachment: fixed;
         background-position: center 68%;
     }
@@ -499,6 +475,16 @@ footer {
     html.reveal-ready main section.is-visible:hover {
         transform: none;
     }
+
+    header h1::after {
+        width: 52px;
+        height: 21px;
+    }
+
+    section h2::after {
+        width: 43px;
+        height: 18px;
+    }
 }
 
 /* ========================================
@@ -519,70 +505,19 @@ footer {
         animation-iteration-count: 1 !important;
     }
 
-    html.reveal-ready main section {
+    html.reveal-ready main section,
+    html.reveal-ready main section.is-visible {
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
         transform: none;
+        transition: none;
+        will-change: auto;
     }
 
     header h1::after,
     section h2::after {
         animation: none;
         opacity: 1;
-    }
-}
-
-/* ========================================
-   SOFT WHITE GLOW FOR MAP REFERENCES
-======================================== */
-
-.visualization-card h2[id^="references-"] + ul a {
-    color: #D8D0B8;
-
-    text-shadow:
-        0 0 4px rgba(216, 208, 184, 0.35),
-        0 0 9px rgba(216, 208, 184, 0.20);
-
-    transition:
-        color 0.3s ease,
-        text-shadow 0.3s ease;
-}
-
-.visualization-card h2[id^="references-"] + ul a:hover {
-    color: #FFFFFF;
-
-    text-shadow:
-        0 0 6px rgba(241, 235, 221, 0.70),
-        0 0 14px rgba(216, 208, 184, 0.42);
-}
-
-/* ========================================
-   SCROLL REVEAL ANIMATION
-   MPG page content sections
-======================================== */
-
-html.reveal-ready main > section {
-    opacity: 0;
-    transform: translateY(24px);
-    transition:
-        opacity 650ms ease,
-        transform 650ms ease;
-    will-change: opacity, transform;
-}
-
-html.reveal-ready main > section.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* Keep the page fully visible when reduced motion is preferred. */
-@media (prefers-reduced-motion: reduce) {
-    html.reveal-ready main > section,
-    html.reveal-ready main > section.is-visible {
-        opacity: 1;
-        transform: none;
-        transition: none;
-        will-change: auto;
     }
 }
