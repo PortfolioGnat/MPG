@@ -435,7 +435,9 @@ footer {
 
     body {
         background-attachment: fixed;
-        background-position: center 68%;
+
+        /* Shift the photograph left on mobile. */
+        background-position: 68% 68%;
     }
 
     nav.sidebar {
