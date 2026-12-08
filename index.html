@@ -5,11 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="MPG dataset visualizations exploring vehicle fuel economy from 1999 to 2008.">
     <title>Miles Per Gallon | Data Visualization Portfolio</title>
+
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mobile-nav.css">
 
     <style>
-        /* MPG page-specific styling. The shared vintage palette remains in style.css. */
-        .page-content { padding-top: 0; }
+        /* MPG page-specific styling */
+        .page-content {
+            padding-top: 0;
+        }
 
         .sidebar .sidebar-section-label {
             margin: 22px 0 8px;
@@ -24,10 +28,14 @@
             color: #D8D0B8;
         }
 
-        .sidebar a.sidebar-sub-link:hover { color: #F1EBDD; }
+        .sidebar a.sidebar-sub-link:hover {
+            color: #F1EBDD;
+        }
 
-        .mpg-intro { scroll-margin-top: 24px; }
-        .mpg-card { scroll-margin-top: 24px; }
+        .mpg-intro,
+        .mpg-card {
+            scroll-margin-top: 24px;
+        }
 
         .mpg-card h2,
         .mpg-intro h2 {
@@ -49,7 +57,9 @@
             box-shadow: 0 12px 32px rgba(0, 0, 0, .28);
         }
 
-        .field-list li { margin-bottom: 7px; }
+        .field-list li {
+            margin-bottom: 7px;
+        }
 
         .code-details {
             margin-top: 24px;
@@ -88,7 +98,9 @@
             font-size: .9rem;
         }
 
-        .code-note { color: #D8D0B8; }
+        .code-note {
+            color: #D8D0B8;
+        }
 
         .answer-details {
             margin-top: 18px;
@@ -110,15 +122,48 @@
         }
 
         @media (max-width: 768px) {
-            .visualization-image { margin: 16px auto; }
-            .code-body { padding: 0 12px 12px; }
-            .code-body pre { font-size: .82rem; }
+            .visualization-image {
+                margin: 16px auto;
+            }
+
+            .code-body {
+                padding: 0 12px 12px;
+            }
+
+            .code-body pre {
+                font-size: .82rem;
+            }
         }
     </style>
 </head>
 
 <body>
-    <nav class="sidebar" aria-label="Main navigation">
+
+    <!-- Mobile Navigation Toggle -->
+    <button
+        class="mobile-menu-toggle"
+        id="mobile-menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="main-navigation"
+    >
+        &#9776;
+    </button>
+
+    <!-- Mobile Navigation Backdrop -->
+    <div
+        class="mobile-nav-backdrop"
+        id="mobile-nav-backdrop"
+        aria-hidden="true"
+    ></div>
+
+    <!-- Main Sidebar Navigation -->
+    <nav
+        class="sidebar"
+        id="main-navigation"
+        aria-label="Main navigation"
+    >
         <h2>MPG Portfolio</h2>
 
         <a href="#home">Overview</a>
@@ -144,6 +189,7 @@
 
     <div class="page-content">
 
+        <!-- Header -->
         <header id="home">
             <h1>Miles Per Gallon Dataset</h1>
             <p>Exploring vehicle fuel economy through data visualization.</p>
@@ -151,6 +197,7 @@
 
         <main>
 
+            <!-- Dataset Description -->
             <section class="mpg-intro" id="dataset-description">
                 <h2>About the MPG Dataset</h2>
 
@@ -167,6 +214,7 @@
                 </p>
             </section>
 
+            <!-- Dataset Variables -->
             <section id="dataset-usage">
                 <h2>Dataset Variables</h2>
 
@@ -187,6 +235,7 @@
                 </ol>
             </section>
 
+            <!-- Visualization 1 -->
             <section class="mpg-card" id="visualization-1">
                 <h2>Visualization 1: MPG Example</h2>
 
@@ -245,6 +294,7 @@ gf_point(hwy ~ displ, data = mpg) |>
                 </details>
             </section>
 
+            <!-- Visualization 2 -->
             <section class="mpg-card" id="visualization-2">
                 <h2>Visualization 2: MPG Legibility</h2>
 
@@ -337,6 +387,7 @@ ggplot(data = mpg, aes(x = hwy, y = class)) +
                 </div>
             </section>
 
+            <!-- Dataset Directory -->
             <section class="dataset-directory" id="directory">
                 <h2>Dataset Directory</h2>
 
@@ -359,9 +410,10 @@ ggplot(data = mpg, aes(x = hwy, y = class)) +
 
     </div>
 
+    <!-- Active Sidebar Navigation -->
     <script>
-        // Highlight the sidebar link for the section currently being viewed.
         document.addEventListener("DOMContentLoaded", () => {
+
             const sidebarLinks = Array.from(
                 document.querySelectorAll('.sidebar a[href^="#"]')
             );
@@ -430,8 +482,11 @@ ggplot(data = mpg, aes(x = hwy, y = class)) +
         });
     </script>
 
-    <!-- Scroll reveal animation -->
+    <!-- Scroll Reveal Animation -->
     <script src="reveal.js"></script>
+
+    <!-- Mobile Navigation -->
+    <script src="mobile-nav.js"></script>
 
 </body>
 </html>
