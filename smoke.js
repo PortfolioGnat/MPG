@@ -1,7 +1,7 @@
  // ========================================
  // VINTAGE EXHAUST SMOKE
  // MPG Portfolio
- // Continuous diagonal smoke plume
+ // Responsive continuous smoke plume
  // ========================================
 
 (() => {
@@ -75,7 +75,7 @@
             );
         }
 
-        // Match the background's cover scaling and positioning.
+        // Match the CSS background position on desktop and mobile.
         function getExhaustPosition() {
             const scale = Math.max(
                 width / imageWidth,
@@ -85,8 +85,16 @@
             const renderedWidth = imageWidth * scale;
             const renderedHeight = imageHeight * scale;
 
-            const offsetX = (width - renderedWidth) * 0.5;
-            const offsetY = (height - renderedHeight) * 0.68;
+            const mobile = width <= 768;
+
+            const horizontalPosition = mobile ? 0.68 : 0.5;
+            const verticalPosition = 0.68;
+
+            const offsetX =
+                (width - renderedWidth) * horizontalPosition;
+
+            const offsetY =
+                (height - renderedHeight) * verticalPosition;
 
             return {
                 x: offsetX + imageWidth * exhaustX * scale,
@@ -125,7 +133,7 @@
                 radius: radius * scale,
                 growth: (45 + Math.random() * 75) * scale,
 
-                // Diagonal movement: upward and toward the right.
+                // Diagonal movement toward the upper right.
                 driftX: (22 + Math.random() * 32) * scale,
                 driftY: (30 + Math.random() * 38) * scale,
 
@@ -324,7 +332,7 @@
 
             drawExhaustCore(origin);
 
-            // Constantly generate replacement smoke.
+            // Continuously generate replacement smoke.
             spawnAccumulator += delta;
 
             while (spawnAccumulator >= SPAWN_INTERVAL) {
@@ -349,7 +357,6 @@
                 return particle.life < particle.maxLife;
             });
 
-            // Always continue the animation.
             animationFrame =
                 window.requestAnimationFrame(animate);
         }
