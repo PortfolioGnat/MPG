@@ -333,11 +333,11 @@ header h1::after,
 section h2::after {
     content: "";
     display: inline-block;
-    width: 42px;
+    width: 52px;
     height: 23px;
     margin-left: 10px;
     vertical-align: middle;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'%3E%3Cpath fill='%23D8D0B8' d='M13 37h7l7-17c2-5 6-8 12-8h43c7 0 12 3 16 9l8 12 8 3c4 1 6 4 6 8v7h-9a14 14 0 0 0-27 0H43a14 14 0 0 0-27 0h-8v-8c0-4 2-6 5-6zm20-17-6 15h67l-9-13c-2-2-5-3-9-3H43c-5 0-8 0-10 1z'/%3E%3Cpath fill='%23172B2B' d='M42 17h33c5 0 8 1 11 4l8 11H30l5-12c1-2 3-3 7-3z'/%3E%3Ccircle cx='29' cy='50' r='9' fill='%23D8D0B8'/%3E%3Ccircle cx='29' cy='50' r='4' fill='%23172B2B'/%3E%3Ccircle cx='97' cy='50' r='9' fill='%23D8D0B8'/%3E%3Ccircle cx='97' cy='50' r='4' fill='%23172B2B'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 60'%3E%3Cg fill='none' stroke='%23F1EBDD' stroke-linecap='round' stroke-width='3' opacity='.82'%3E%3Cpath d='M13 29c-5-4-4-9 1-12 4-3 3-7 0-10'/%3E%3Cpath d='M23 26c-4-4-3-8 1-11 3-3 2-6 0-8' opacity='.65'/%3E%3Cpath d='M5 37c-4-3-3-6 1-8' opacity='.5'/%3E%3C/g%3E%3Cpath fill='%23D8D0B8' d='M31 37h7l7-17c2-5 6-8 12-8h43c7 0 12 3 16 9l8 12 8 3c4 1 6 4 6 8v7h-9a14 14 0 0 0-27 0H61a14 14 0 0 0-27 0h-8v-8c0-4 2-6 5-6zm20-17-6 15h67l-9-13c-2-2-5-3-9-3H61c-5 0-8 0-10 1z'/%3E%3Cpath fill='%23172B2B' d='M60 17h33c5 0 8 1 11 4l8 11H48l5-12c1-2 3-3 7-3z'/%3E%3Ccircle cx='47' cy='50' r='9' fill='%23D8D0B8'/%3E%3Ccircle cx='47' cy='50' r='4' fill='%23172B2B'/%3E%3Ccircle cx='115' cy='50' r='9' fill='%23D8D0B8'/%3E%3Ccircle cx='115' cy='50' r='4' fill='%23172B2B'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
@@ -345,13 +345,13 @@ section h2::after {
 }
 
 header h1::after {
-    width: 50px;
+    width: 62px;
     height: 27px;
     margin-left: 12px;
 }
 
 section h2::after {
-    width: 38px;
+    width: 48px;
     height: 21px;
     margin-left: 9px;
 }
@@ -359,12 +359,12 @@ section h2::after {
 /* Slightly smaller car silhouettes on narrow screens. */
 @media (max-width: 768px) {
     header h1::after {
-        width: 38px;
+        width: 52px;
         height: 21px;
     }
 
     section h2::after {
-        width: 32px;
+        width: 43px;
         height: 18px;
     }
 }
@@ -406,7 +406,7 @@ html.reveal-ready main section.is-visible:hover {
 ======================================== */
 
 a {
-    color: #8B4540;
+    color: #A6534C;
     text-decoration: none;
     transition: color 0.3s ease;
 }
