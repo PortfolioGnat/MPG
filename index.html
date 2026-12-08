@@ -10,28 +10,35 @@
     <style>
         /* MPG page-specific styling. The shared vintage palette remains in style.css. */
         .page-content { padding-top: 0; }
+
         .sidebar .sidebar-section-label {
             margin: 22px 0 8px;
             color: #D8D0B8;
             font-weight: 700;
             letter-spacing: .04em;
         }
+
         .sidebar a.sidebar-sub-link {
             padding-left: 24px;
             font-size: .94rem;
             color: #D8D0B8;
         }
+
         .sidebar a.sidebar-sub-link:hover { color: #F1EBDD; }
+
         .mpg-intro { scroll-margin-top: 24px; }
         .mpg-card { scroll-margin-top: 24px; }
+
         .mpg-card h2,
         .mpg-intro h2 {
             color: #D8D0B8;
         }
+
         .mpg-card h3 {
             color: #A6A58A;
             margin-top: 1.5rem;
         }
+
         .visualization-image {
             display: block;
             width: min(100%, 950px);
@@ -41,7 +48,9 @@
             border-radius: 12px;
             box-shadow: 0 12px 32px rgba(0, 0, 0, .28);
         }
+
         .field-list li { margin-bottom: 7px; }
+
         .code-details {
             margin-top: 24px;
             border: 1px solid rgba(166, 165, 138, .42);
@@ -49,16 +58,23 @@
             background: rgba(23, 43, 43, .48);
             overflow: hidden;
         }
+
         .code-details summary {
             cursor: pointer;
             padding: 15px 18px;
             color: #D8D0B8;
             font-weight: 700;
         }
+
         .code-details summary:hover {
             background: rgba(216, 208, 184, .10);
         }
-        .code-body { padding: 0 18px 18px; overflow-x: auto; }
+
+        .code-body {
+            padding: 0 18px 18px;
+            overflow-x: auto;
+        }
+
         .code-body pre {
             margin: 0;
             padding: 16px;
@@ -71,7 +87,9 @@
             line-height: 1.55;
             font-size: .9rem;
         }
+
         .code-note { color: #D8D0B8; }
+
         .answer-details {
             margin-top: 18px;
             border-left: 3px solid #A6A58A;
@@ -79,12 +97,18 @@
             background: rgba(216, 208, 184, .07);
             border-radius: 0 8px 8px 0;
         }
+
         .answer-details summary {
             cursor: pointer;
             color: #D8D0B8;
             font-weight: 700;
         }
-        .dataset-directory a { display: inline-block; margin: 4px 14px 4px 0; }
+
+        .dataset-directory a {
+            display: inline-block;
+            margin: 4px 14px 4px 0;
+        }
+
         @media (max-width: 768px) {
             .visualization-image { margin: 16px auto; }
             .code-body { padding: 0 12px 12px; }
@@ -92,47 +116,62 @@
         }
     </style>
 </head>
+
 <body>
     <nav class="sidebar" aria-label="Main navigation">
         <h2>MPG Portfolio</h2>
+
         <a href="#home">Overview</a>
         <a href="#dataset-description">Dataset Description</a>
         <a href="#dataset-usage">Dataset Variables</a>
 
         <div class="sidebar-section-label">Visualizations</div>
+
         <a href="#visualization-1">01 · MPG Example</a>
         <a class="sidebar-sub-link" href="#notes-1">Notes &amp; Commentary</a>
         <a class="sidebar-sub-link" href="#code-1">RStudio Code</a>
+
         <a href="#visualization-2">02 · MPG Legibility</a>
         <a class="sidebar-sub-link" href="#notes-2">Notes &amp; Commentary</a>
         <a class="sidebar-sub-link" href="#code-2">RStudio Code</a>
 
         <div class="sidebar-section-label">Other Projects</div>
+
         <a href="https://portfoliognat.github.io/Home/">← Back to Home</a>
         <a href="https://portfoliognat.github.io/Gini/">Gini Coefficient Dataset</a>
         <a href="https://portfoliognat.github.io/Maps/">Map Datasets</a>
     </nav>
 
     <div class="page-content">
+
         <header id="home">
             <h1>Miles Per Gallon Dataset</h1>
             <p>Exploring vehicle fuel economy through data visualization.</p>
         </header>
 
         <main>
+
             <section class="mpg-intro" id="dataset-description">
                 <h2>About the MPG Dataset</h2>
+
                 <p>Below you will find different examples of visualizations that pull from a dataset called MPG.</p>
+
                 <p>The different categories within MPG are as follows:</p>
+
                 <p><strong>Fuel economy data from 1999 to 2008 for 38 popular models of cars.</strong></p>
-                <p>This dataset contains a subset of the fuel economy data that the EPA makes available on
+
+                <p>
+                    This dataset contains a subset of the fuel economy data that the EPA makes available on
                     <a href="https://fueleconomy.gov/" target="_blank" rel="noopener noreferrer">FuelEconomy.gov</a>.
-                    It contains only models that had a new release every year between 1999 and 2008; this was used as a proxy for the popularity of the car.</p>
+                    It contains only models that had a new release every year between 1999 and 2008; this was used as a proxy for the popularity of the car.
+                </p>
             </section>
 
             <section id="dataset-usage">
                 <h2>Dataset Variables</h2>
+
                 <p>The MPG dataset includes the following variables:</p>
+
                 <ol class="field-list">
                     <li><strong>manufacturer</strong> = manufacturer name</li>
                     <li><strong>model</strong> = model name</li>
@@ -150,20 +189,32 @@
 
             <section class="mpg-card" id="visualization-1">
                 <h2>Visualization 1: MPG Example</h2>
-                <img class="visualization-image" src="mpg_example.png" alt="Scatterplot showing highway miles per gallon in relation to engine displacement, separated into vehicle-class facets">
+
+                <img
+                    class="visualization-image"
+                    src="mpg_example.png"
+                    alt="Scatterplot showing highway miles per gallon in relation to engine displacement, separated into vehicle-class facets"
+                >
+
                 <p>The image shows how many miles per gallon a vehicle gets on the highway in relation to its engine displacement. Here, it has also been divided into different facets, categorized by class.</p>
+
                 <p>This visualization shows how to display information in a digestible, self-explanatory image. The aforementioned image was also used as practice for loading, posting, and captioning images to README via GitHub repositories.</p>
 
                 <h3 id="notes-1">Notes/Commentary</h3>
+
                 <ol>
                     <li>The image does a great job of showing the correlation between the hwy (highway miles per gallon) and the displ (engine displacement in liters).</li>
+
                     <li>The issue with this image is that it has not been properly defined for potential viewers who may not know the abbreviations for the values on both the x and y axes. It could have used the full definitions of the abbreviations where the axes are labeled, so it would be less confusing/irradicate the need for a guide or reference to the help(mpg) data.</li>
+
                     <li>The data has also not been properly labeled, and I had to execute code in GitHub in order for the visualization to receive a header.</li>
                 </ol>
+
                 <p><strong>Great for a starter visualization, but there are many elements that could ultimately be improved upon.</strong></p>
 
                 <details class="code-details" id="code-1">
                     <summary>View RStudio Code for MPG Example</summary>
+
                     <div class="code-body">
                         <pre><code>data(mpg,package = "ggplot2")
 # This loads the dataset as a package.
@@ -196,24 +247,40 @@ gf_point(hwy ~ displ, data = mpg) |>
 
             <section class="mpg-card" id="visualization-2">
                 <h2>Visualization 2: MPG Legibility</h2>
-                <img class="visualization-image" src="mpg_legibility.png" alt="Boxplot visualization showing highway miles per gallon by vehicle class">
+
+                <img
+                    class="visualization-image"
+                    src="mpg_legibility.png"
+                    alt="Boxplot visualization showing highway miles per gallon by vehicle class"
+                >
+
                 <p>The visualization above shows how many miles per gallon a vehicle gets on the highway in relation to its class.</p>
-                <p>This visualization was used to explore how color affects the legibility of information displayed. Key factors considered when creating this image included potential viewers with different types of color blindness. Here, the
+
+                <p>
+                    This visualization was used to explore how color affects the legibility of information displayed. Key factors considered when creating this image included potential viewers with different types of color blindness. Here, the
                     <a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener noreferrer">3:1 color contrast ratio</a>
-                    was utilized to help mitigate difficulties in perception of the data. This was done by utilizing colors that are far enough away from one another that those with impaired vision may see them without needing to change the color scale or scheme.</p>
+                    was utilized to help mitigate difficulties in perception of the data. This was done by utilizing colors that are far enough away from one another that those with impaired vision may see them without needing to change the color scale or scheme.
+                </p>
 
                 <h3 id="notes-2">Notes/Commentary</h3>
+
                 <ol>
                     <li>The visualization utilizes a good color contrast ratio for those with impaired vision, while also giving a complementary and easy-to-look-at color scheme for those without vision impairment(s).</li>
+
                     <li>The image does a great job of showing the correlation between the hwy (highway miles per gallon) and the class (Type of car) and how those values directly correlate with one another. Using boxplots, you are able to see the groupings of vehicles that lie within normal distances per class, as well as the outliers.</li>
+
                     <li>Similar to the first visualization, the issue with this image is that it has not been properly defined for potential viewers who may not know the abbreviations for the values on both the x and y axes. It could have used the full definitions of the abbreviations where the axes are labeled, so it would be less confusing/irradicate the need for a guide or reference to the help(mpg) data.</li>
+
                     <li>Another improvement to note is that the outliers could have had sizing adjustments so that, beyond color impairments, visual impairments for viewers who may not be able to see the outliers may be accommodated as well.</li>
+
                     <li>Once again, the data has also not been properly labeled, and I had to execute code in GitHub in order for the visualization to receive a header.</li>
                 </ol>
+
                 <p><strong>There have been several notable improvements in this example compared to the image prior to this one.</strong></p>
 
                 <details class="code-details" id="code-2">
                     <summary>View RStudio Code for MPG Legibility</summary>
+
                     <div class="code-body">
                         <pre><code>ggplot(data = mpg, aes(hwy, class)) +
   geom_boxplot(
@@ -256,8 +323,11 @@ ggplot(data = mpg, aes(x = hwy, y = class)) +
                 <div class="answer-details">
                     <details>
                         <summary>Answer: What is the contrast ratio?</summary>
+
                         <p>The selected colors have color contrast ratios ranging from 3:1 to 10:1!</p>
+
                         <p>The bigger the contrast ratio, the better! Just make sure the colors stay cohesive and easy to interpret. There are quite a few things to consider when picking colors for a visualization.</p>
+
                         <img
                             src="https://github.com/user-attachments/assets/c24ff49e-2073-450b-9f2e-d3ff19f3a7a2"
                             alt="Animated loading car GIF from the original MPG README"
@@ -269,17 +339,24 @@ ggplot(data = mpg, aes(x = hwy, y = class)) +
 
             <section class="dataset-directory" id="directory">
                 <h2>Dataset Directory</h2>
-                <p><a href="https://portfoliognat.github.io/Home/">Go Back Home</a></p>
+
+                <p>
+                    <a href="https://portfoliognat.github.io/Home/">Go Back Home</a>
+                </p>
+
                 <h3>Other Dataset Projects</h3>
+
                 <a href="https://portfoliognat.github.io/Gini/">Gini Coefficient Dataset</a>
                 <a href="https://portfoliognat.github.io/Maps/">Map Datasets</a>
             </section>
+
         </main>
 
         <footer>
             <p>Miles Per Gallon Dataset</p>
             <p>Exploring vehicle fuel economy through data visualization.</p>
         </footer>
+
     </div>
 
     <script>
@@ -291,8 +368,12 @@ ggplot(data = mpg, aes(x = hwy, y = class)) +
 
             const trackedLinks = sidebarLinks
                 .map(link => {
-                    const targetId = decodeURIComponent(link.getAttribute("href").slice(1));
+                    const targetId = decodeURIComponent(
+                        link.getAttribute("href").slice(1)
+                    );
+
                     const target = document.getElementById(targetId);
+
                     return target ? { link, target } : null;
                 })
                 .filter(Boolean);
@@ -311,22 +392,34 @@ ggplot(data = mpg, aes(x = hwy, y = class)) +
                     }
                 }
 
-                sidebarLinks.forEach(link => link.classList.remove("active"));
+                sidebarLinks.forEach(link =>
+                    link.classList.remove("active")
+                );
+
                 current.link.classList.add("active");
             }
 
             let ticking = false;
+
             function requestActiveUpdate() {
                 if (ticking) return;
+
                 ticking = true;
+
                 window.requestAnimationFrame(() => {
                     updateActiveLink();
                     ticking = false;
                 });
             }
 
-            window.addEventListener("scroll", requestActiveUpdate, { passive: true });
+            window.addEventListener(
+                "scroll",
+                requestActiveUpdate,
+                { passive: true }
+            );
+
             window.addEventListener("resize", requestActiveUpdate);
+
             sidebarLinks.forEach(link => {
                 link.addEventListener("click", () => {
                     window.setTimeout(updateActiveLink, 350);
@@ -336,6 +429,9 @@ ggplot(data = mpg, aes(x = hwy, y = class)) +
             updateActiveLink();
         });
     </script>
-    <script src="reveal-mpg.js"></script>
+
+    <!-- Scroll reveal animation -->
+    <script src="reveal.js"></script>
+
 </body>
 </html>
